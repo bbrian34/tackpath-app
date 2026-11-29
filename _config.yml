@@ -13,3 +13,17 @@ exclude:
   - package-lock.json
   - tools/build-learn.cjs
   - tools/ci
+  # Unpublished for now (no login needed, so anyone could read them). Kept here; remove a line to publish it again.
+  - pricing.html
+  - keel/index.html
+  - symphony.html
+  - symphony.trial.html
+  - tackpathone.html
+  - owl.html
+  - policy-engine.html
+  - policy-engine-recovery.html
+  - index-white.html
+  - home-full.html
+  - guide.html
+  - crm.html
+  - fleet-cards.html

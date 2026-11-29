@@ -1,4 +1,121 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://tackpath.com/"><title>TackPath</title></head>
-<body><script>location.replace('/');</script><a href="/">TackPath</a></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Subscription Plans | TackPath</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#19b7ef;--purple:#8d5cff;--orange:#ff961e;
+  --card-bg:#071828;--page-bg:#010e21;
+  --text:#e8ecf2;--muted-75:rgba(232,236,242,.75);--muted-5:rgba(232,236,242,.5);
+}
+body{font-family:'DM Sans',-apple-system,sans-serif;color:var(--text);background:var(--page-bg);line-height:1.5;padding:90px 32px 100px;}
+.logo{display:flex;align-items:center;justify-content:center;gap:16px;font-family:'Montserrat',sans-serif;font-weight:500;letter-spacing:1.5px;font-size:34px;margin-bottom:64px;}
+.logo span:first-of-type{color:#fff;}
+.logo span:last-child{color:#fff;}
+
+.head{text-align:center;max-width:600px;margin:0 auto 64px;}
+.eyebrow-head{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:16px;}
+h1{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-1px;margin-bottom:16px;}
+.sub{color:var(--muted-75);font-size:16px;}
+
+.grid{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:end;}
+@media(max-width:900px){.grid{grid-template-columns:1fr;align-items:stretch;max-width:440px;}}
+
+.card{border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--card-bg);}
+
+.card.bloom{min-height:420px;border:1px solid rgba(25,183,239,.3);background:radial-gradient(ellipse at 30% 10%,rgba(25,183,239,.22),transparent 60%),var(--card-bg);}
+.card.ascend{min-height:460px;border:1px solid rgba(141,92,255,.45);background:radial-gradient(ellipse at 30% 5%,rgba(141,92,255,.28),transparent 65%),var(--card-bg);transform:translateY(-32px);}
+.card.lotus{min-height:500px;border:1.5px solid var(--orange);background:radial-gradient(ellipse at 30% 0%,rgba(255,150,30,.38),transparent 65%),var(--card-bg);box-shadow:0 20px 60px rgba(255,150,30,.18);transform:translateY(-64px);}
+
+@media(max-width:900px){.card{min-height:auto;transform:none;margin-bottom:20px;}}
+
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.card.bloom .eyebrow{color:var(--blue);}
+.card.ascend .eyebrow{color:var(--purple);}
+.card.lotus .eyebrow{color:var(--orange);}
+
+.pname{font-size:24px;letter-spacing:-0.5px;margin-bottom:18px;}
+.card.bloom .pname,.card.ascend .pname{font-weight:600;}
+.card.lotus .pname{font-weight:700;}
+
+.scope{display:flex;align-items:baseline;gap:5px;margin-bottom:22px;}
+.scope .amt{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1;}
+.scope .per{color:var(--muted-75);font-size:13px;}
+
+.desc{color:var(--muted-75);font-size:13px;margin-bottom:24px;max-width:280px;}
+
+.feat-list{list-style:none;flex-grow:1;}
+.feat-list li{font-size:13px;color:var(--text);margin-bottom:14px;}
+
+.cta{display:block;text-align:center;padding:12px 20px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none;margin-top:20px;border:1px solid rgba(232,236,242,.3);color:var(--text);background:transparent;}
+.card.lotus .cta{background:var(--orange);color:var(--card-bg);border:none;font-weight:800;}
+
+.footnote{text-align:center;color:var(--muted-5);font-size:13px;margin-top:52px;max-width:640px;margin-left:auto;margin-right:auto;}
+.footnote a{color:var(--blue);text-decoration:none;}
+</style>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="logo" href="index.html" style="text-decoration:none">
+  <img src="logo.svg" alt="" width="34" height="40">
+  <span>T Ʌ C K </span><span>P Ʌ T H</span>
+</a>
+
+<div class="head">
+  <div class="eyebrow-head">Subscription Plans</div>
+  <h1>Built for how you actually run deliveries</h1>
+  <p class="sub">From a single-driver operation to a fully managed dispatch desk, TackPath scales with your business.</p>
+</div>
+
+<div class="grid">
+
+  <div class="card bloom">
+    <div class="eyebrow">Entry</div>
+    <div class="pname">Bloom</div>
+    <div class="scope"><span class="amt">3 drivers</span><span class="per">max</span></div>
+    <div class="desc">For courier teams running their first automated routes.</div>
+    <ul class="feat-list">
+      <li>Sling: on-demand point-to-point delivery</li>
+      <li>Surge: multi-stop block routing</li>
+      <li>Customer portal &amp; live tracking</li>
+      <li>Standard support</li>
+    </ul>
+    <a href="mailto:hello@tackpath.com?subject=TackPath%20Bloom%20free%20trial" class="cta">Start free trial</a>
+  </div>
+
+  <div class="card ascend">
+    <div class="eyebrow">Growth</div>
+    <div class="pname">Ascend</div>
+    <div class="scope"><span class="amt">Unlimited</span><span class="per">drivers</span></div>
+    <div class="desc">For courier operations scaling up their daily volume.</div>
+    <ul class="feat-list">
+      <li>SmartSort pre-sort &amp; barcode scanning</li>
+      <li>Live GPS fleet map, all drivers</li>
+      <li>OWL dashboard with RIA revenue intelligence</li>
+      <li>Priority support</li>
+    </ul>
+    <a href="mailto:hello@tackpath.com?subject=TackPath%20Ascend%20free%20trial" class="cta">Start free trial</a>
+  </div>
+
+  <div class="card lotus">
+    <div class="eyebrow">Fully Managed</div>
+    <div class="pname">Lotus</div>
+    <div class="scope"><span class="amt">Custom</span></div>
+    <div class="desc">TackPath's team runs your dispatch, end to end.</div>
+    <ul class="feat-list">
+      <li>Full AI agent suite: Operations, Communication, Intake, Billing</li>
+      <li>White label branding</li>
+      <li>24/7 monitoring &amp; priority support</li>
+    </ul>
+    <a href="mailto:hello@tackpath.com?subject=TackPath%20Lotus%20quote" class="cta">Talk to sales</a>
+  </div>
+
+</div>
+
+<p class="footnote">All plans include the TackPath driver app, GPS tracking, and proof of delivery. Lotus pricing is scoped to your delivery volume and requirements. <a href="mailto:hello@tackpath.com?subject=TackPath%20Lotus%20quote">Contact us</a> for a custom quote.</p>
+<script src="/v.js" defer></script></body>
+</html>
