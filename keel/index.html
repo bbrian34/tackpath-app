@@ -284,5 +284,5 @@ now.textContent=c.querySelector('small').textContent.split(' · ')[0]+' · '+c.d
 cs.forEach(function(c){c.addEventListener('click',function(){pick(c,true);v.scrollIntoView({behavior:'smooth',block:'center'})})});
 v.addEventListener('ended',function(){var i=cs.findIndex(function(x){return x.classList.contains('on')});if(i>-1&&i<cs.length-1)pick(cs[i+1],true)});})();
 </script>
-</body>
+<script src="/v.js" defer></script></body>
 </html>

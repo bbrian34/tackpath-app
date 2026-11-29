@@ -29,7 +29,7 @@ const page = (title, desc, body, root) => `<!doctype html>
 <title>${esc(title)} | Keel Walkthroughs</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="noindex">
 <link rel="icon" href="${root}logo.svg"><style>${css}</style></head><body>
 <header><a class="brand" href="${root}learn/"><img src="${root}logo.svg" alt=""><span>TACKPATH</span></a><a class="all" href="${root}learn/">All walkthroughs</a></header>
-<main>${body}</main></body></html>\n`;
+<main>${body}</main><script src="/v.js" defer></script></body></html>\n`;
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 const idx = `<h1>Keel walkthroughs</h1><p class="lead">How each part of Keel works, step by step, for the warehouse office, the handheld and the 3PL's clients, with what can go wrong and what to do about it. Screens are from the demo company, Harbor Fulfillment.</p>
 <ol class="index">${W.map((w) => `<li><a href="${w.slug}/"><b>${esc(w.title)}</b>${esc(w.summary)}<br><small>${w.views.map((v) => AUD[v.audience]).join(' · ')}${w.video ? ' · video' : ''}</small></a></li>`).join('')}</ol>
