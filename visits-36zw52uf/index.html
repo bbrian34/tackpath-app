@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Visits</title>
+<style>
+:root{--ink:#1d2b3a;--muted:#5b6b7d;--line:#e3e9f0;--bg:#fff;--card:#f6f8fb;--blue:#1f6fd6;--bar:#1f6fd6;--bad:#b42318;--ok:#067647}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eef6;--muted:#9fb0c3;--line:#26364a;--bg:#0d1724;--card:#132233;--blue:#6aa8ff;--bar:#6aa8ff;--bad:#f97066;--ok:#47cd89}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}h1{font-size:22px;margin:0 0 2px}.muted{color:var(--muted);font-size:14px}
+.big{display:flex;gap:10px;margin:16px 0}.big div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.big b{display:block;font-size:30px;font-variant-numeric:tabular-nums}h2{font-size:16px;margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td{padding:6px 4px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;width:3.5em;font-weight:600}td.bar{width:45%}td.bar i{display:block;height:10px;border-radius:5px;background:var(--bar)}
+.status{font-size:14px;margin:6px 0 0}.ok{color:var(--ok)}.bad{color:var(--bad)}button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style></head><body><main>
+<h1>tackpath.com visits</h1>
+<div class="muted">Page views since counting started (Sun Nov 29, 1 pm Eastern) until it stops by itself (Tue Dec 1, 2 pm Eastern). Times are in your time zone.</div>
+<p class="status" id="status">Checking the counter…</p>
+<div class="big"><div><b id="total">–</b><span class="muted">page views</span></div><div><b id="last24">–</b><span class="muted">last 24 hours</span></div></div>
+<button id="refresh">Refresh</button>
+<h2>By hour (newest first)</h2><table id="hours"></table>
+<h2>Which pages</h2><table id="pages"></table>
+<h2>Where they came from</h2><table id="sources"></table>
+<p class="muted">Where they came from is a guess the browser gives: people who type tackpath.com or use an app show as "typed in or an app". Opening this page marks this browser, so your own visits are not counted from now on.</p>
+</main>
+<script>
+var NS = 'tpv-cs7pbrx0zg', START = Date.parse('2026-11-29T18:00:00Z'), END = Date.parse('2026-12-01T19:00:00Z');
+try { localStorage.setItem('tp-visits-me', '1'); } catch (e) {}
+var API = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+// a few requests at a time (the free counter limits bursts)
+var busy = 0, queue = [];
+function slot(fn) { return new Promise(function (ok, no) { queue.push(function () { busy++; fn().then(ok, no).finally(function () { busy--; if (queue.length) queue.shift()(); }); }); if (busy < 4) queue.shift()(); }); }
+function get(k) { return slot(function () { return get1(k); }); }
+function get1(k) { return fetch(API + k).then(function (r) { if (r.status === 404) return 0; if (!r.ok) throw new Error(r.status); return r.json().then(function (j) { return j.value || 0; }); }); }
+function rows(el, list) { var max = Math.max(1, ...list.map(function (x) { return x[1]; }));
+  el.innerHTML = list.map(function (x) { return '<tr><td>' + x[0] + '</td><td class="bar"><i style="width:' + (x[1] / max * 100) + '%"></i></td><td class="n">' + x[1] + '</td></tr>'; }).join(''); }
+function load() {
+  var now = Math.min(Date.now(), END), hours = [];
+  for (var t = START; t <= now; t += 3600e3) hours.push(t);
+  var key = function (t) { return 'h-' + new Date(t).toISOString().slice(0, 13).replace(/[-T]/g, ''); };
+  var pages = [['Home', 'p-home'], ['F2D videos', 'p-f2d'], ['Walkthroughs (learn)', 'p-learn'], ['Keel page', 'p-keel'], ['Watch it work', 'p-watch'], ['Pricing', 'p-pricing'], ['Other pages', 'p-other']];
+  var srcs = [['X (Twitter)', 's-x'], ['Google', 's-google'], ['Typed in or an app', 's-direct'], ['Another site', 's-other'], ['From another tackpath.com page', 's-internal']];
+  var st = document.getElementById('status');
+  Promise.all([Promise.all(hours.map(function (t) { return get(key(t)); })), Promise.all(pages.map(function (p) { return get(p[1]); })), Promise.all(srcs.map(function (s) { return get(s[1]); }))])
+    .then(function (r) {
+      var h = r[0], total = h.reduce(function (a, b) { return a + b; }, 0), day = 0;
+      hours.forEach(function (t, i) { if (t > Date.now() - 24 * 3600e3) day += h[i]; });
+      document.getElementById('total').textContent = total; document.getElementById('last24').textContent = day;
+      var fmt = function (t) { return new Date(t).toLocaleString([], { weekday: 'short', hour: 'numeric' }); };
+      rows(document.getElementById('hours'), hours.map(function (t, i) { return [fmt(t), h[i]]; }).reverse());
+      rows(document.getElementById('pages'), pages.map(function (p, i) { return [p[0], r[1][i]]; }));
+      rows(document.getElementById('sources'), srcs.map(function (s, i) { return [s[0], r[2][i]]; }));
+      st.className = 'status ok'; st.textContent = (Date.now() > END ? 'Counting has stopped. ' : 'Counter working. ') + 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.';
+    }).catch(function (e) { st.className = 'status bad'; st.textContent = 'Counter not reachable right now (' + e.message + '). Try Refresh in a minute.'; });
+}
+document.getElementById('refresh').onclick = load; load();
+</script></body></html>
