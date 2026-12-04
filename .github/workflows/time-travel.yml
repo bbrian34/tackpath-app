@@ -1,0 +1,39 @@
+# Nightly: the whole test suite with the clock moved forward (35 days, then about 7 months).
+# Catches tests that only pass near the date they were written (a fixed date compared with a real "last 30 days"
+# window made every PR fail from 2026-12-02). A failure here means a test, or the code, depends on today's date.
+name: Time travel tests
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  future:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: ['+35d', '+210d']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            tests/package-lock.json
+            operations/package-lock.json
+      - run: sudo apt-get update -q && sudo apt-get install -y -q faketime
+      - run: |
+          npm ci --prefix tests
+          npm ci --prefix operations
+      - name: All areas at today ${{ matrix.offset }}
+        run: |
+          fail=0
+          for area in $(node -e "const a=require('./tools/ci/areas.json');console.log(Object.keys(a).filter(k=>!k.startsWith('_')).join(' '))"); do
+            echo "::group::$area"
+            faketime -f '${{ matrix.offset }}' node tools/ci/run-tests.mjs "$area" || { fail=1; echo "::error::$area fails at today ${{ matrix.offset }}"; }
+            echo "::endgroup::"
+          done
+          exit $fail

@@ -4,6 +4,15 @@ TackPath is last-mile delivery for 3PLs: the dispatcher, the driver app, PathIQ 
 (route planning) and the operations agents. Its warehouse system, Keel, is a separate repository (tackpath-keel).
 Read this before any task.
 
+## Start of every session
+- Read `.claude/HANDOFF.md`. Skills (`.claude/skills/`): `ship-it`, `db-migration`, `handoff`. Fuller development
+  memory (decisions, mistakes, process log) is in the private Keel repository, `docs/dev/`.
+- **This repository is public on GitHub.** Every file, including this one and `.claude/`, can be read by anyone.
+  Never commit keys, customer data, or details of a security weakness that is not fixed yet.
+- Rules learned the hard way: tests never depend on today's date (derive the clock; a nightly run checks the suite
+  35 days and 7 months ahead); new notes, scripts or folders go in `_config.yml` exclude (the `website` tests fail
+  otherwise); production is tackpath.com (Pages) and keel.tackpath.com (Keel, separate repository).
+
 ## Ask first, every time
 - **Merging to main publishes tackpath.com** (GitHub Pages) within about a minute.
 - **Database migrations are applied to production by hand** (below). Never apply one without the owner's go-ahead.
@@ -36,6 +45,9 @@ Without asking: branches, commits on the working branch, pull requests, local te
 - `node tools/ci/run-tests.mjs <area>` (areas in `tools/ci/areas.json`: driver-pickup, driver-delivery,
   driver-session, dispatcher, pathiq, route-planning, database, operations, website); `--check` confirms every test
   file belongs to an area. CI runs every area and one gate, "All tests passed"; nothing merges without it.
+- `website` area: `website-published-files.test.js` fails if Pages would publish notes, SQL, scripts or
+  Claude's files, or if any file holds a key. `.github/workflows/time-travel.yml` runs every area nightly with the
+  clock moved forward.
 - `tests/KNOWN_ISSUES.md`: skipped tests and the real bug each one exposes. Un-skip in the PR that fixes it.
 - Every fix comes with a test that fails without it.
 

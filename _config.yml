@@ -12,8 +12,7 @@ exclude:
   - tests
   - package.json
   - package-lock.json
-  - tools/build-learn.cjs
-  - tools/ci
+  - tools
   # Unpublished for now (no login needed, so anyone could read them). Kept here; remove a line to publish it again.
   - keel/index.html
   - symphony.html
