@@ -183,10 +183,25 @@
   // ── a light poll: queued scans, can't-continue button, transfers waiting ──
   LC.tick = function () {
     if (typeof W.tpToken === 'function' && !W.tpToken()) return Promise.resolve();
+    LC.signedInTick = true;
     cantContinueButton();
     flushQueue();
     return call('transfers', {}).then(function (l) { transferBanner(Array.isArray(l) ? l : []); }, function () {});
   };
   setInterval(function () { LC.tick(); }, 20000);
   setTimeout(function () { LC.tick(); }, 2500);
+  // React to the driver's state, not only to the timer: every screen change (sign-in, starting the route,
+  // finishing it) updates "Can't continue" at once, and the first full check runs as soon as the driver is
+  // signed in. Before this, a driver who signed in after the 2.5 s check waited up to 20 s for the button.
+  var show0 = W.showScreen;
+  if (typeof show0 === 'function') {
+    W.showScreen = function () {
+      var r = show0.apply(this, arguments);
+      try {
+        cantContinueButton();
+        if (!LC.signedInTick && typeof W.tpToken === 'function' && W.tpToken()) LC.tick();
+      } catch (e) {}
+      return r;
+    };
+  }
 })();

@@ -154,3 +154,29 @@ test('a TackPath without load checks: the page works exactly as before', async (
     assert.ok(srv.updates.some((u) => u.patch && u.patch.status === 'in_transit'));
   } finally { a.close(); }
 });
+
+test("can't continue follows the route at once: shown when the route starts, gone when it ends (no 20 s wait)", async () => {
+  const srv = server();
+  const a = boot(srv);
+  try {
+    assert.ok(!a.$('tpCantContinue'), 'not before the route starts');
+    // the app moves to the route screen when the driver starts; no background check has run yet
+    a.w.eval("currentJob.status='in_transit'; showScreen('scJob')");
+    assert.ok(a.$('tpCantContinue'), 'shown as soon as the route is under way');
+    a.w.eval("currentJob.status='delivered'; showScreen('scHome')");
+    assert.ok(!a.$('tpCantContinue'), 'gone once the route is over');
+  } finally { a.close(); }
+});
+
+test('the first full check runs as soon as the driver is signed in, not on the next timer', async () => {
+  const srv = server({ transfers: () => [] });
+  const a = boot(srv);
+  try {
+    assert.strictEqual(a.of('transfers').length, 0, 'the 2.5 s check has not run yet');
+    a.w.eval("showScreen('scHome')");   // what the app does right after a sign-in
+    await settle();
+    assert.strictEqual(a.of('transfers').length, 1, 'waiting transfers and queued scans are checked at once');
+    a.w.eval("showScreen('scHome')"); await settle();
+    assert.strictEqual(a.of('transfers').length, 1, 'once: later screen changes do not repeat the network check');
+  } finally { a.close(); }
+});

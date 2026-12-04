@@ -22,7 +22,7 @@ node tools/ci/run-tests.mjs <area>         # driver-pickup, driver-delivery, dri
                                            # route-planning, database, operations, website
 ```
 
-CI runs every area on each pull request; one gate, "All tests passed", must be green to merge. A nightly run
+CI runs every area on each pull request; one gate, "All tests passed", must be green to merge. A weekly run
 repeats the suite with the clock moved forward, to catch tests that only pass near the day they were written.
 
 ## What is published
