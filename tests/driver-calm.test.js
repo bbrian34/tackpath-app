@@ -66,6 +66,10 @@ const menu = (p) => p.evaluate(() => [...document.querySelectorAll('#tpCalmMenu 
 async function atStop(p) {
   const c = await p.evaluate(() => surgeStops[0].coords); await p.context().setGeolocation({ latitude: c.lat, longitude: c.lng, accuracy: 10 });
   await p.evaluate(() => surgeTapStop(0)); await p.waitForTimeout(900);
+  // "Can't continue" is added by the driver page's background check (first run 2.5 s after load, skipped until
+  // the sign-in is ready, then every 20 s). Wait for it instead of hoping a fixed pause was long enough:
+  // on a slow runner the first check missed the sign-in and the menu had no "Can't continue" yet.
+  await p.waitForSelector('#tpCantContinue', { state: 'attached', timeout: 30000 });
 }
 
 test('stop screen: Navigate, Deliver and one Problem button; Message, Ruby and Can\'t continue are in the Problem menu', async () => {

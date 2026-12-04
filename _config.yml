@@ -2,6 +2,7 @@
 # (The site does not load any of them.)
 exclude:
   - README.md
+  - CLAUDE.md
   - REPAIR-STATUS.md
   - backup
   - docs

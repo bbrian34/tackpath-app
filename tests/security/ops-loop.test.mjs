@@ -11,7 +11,14 @@ const PROD_GATE = RB50.slice(RB50.indexOf('CREATE OR REPLACE FUNCTION'), RB50.la
 const CHAIN = ['10_sessions_and_rpcs.sql', '20_lockdown.sql', '50_publish_gate_statuses.sql', '60_pathiq_staging_reset.sql', '61_staging_release_gaps.sql',
   '62_gate_ignore_archived.sql', '63_jobs_exclude_archived.sql', '64_driver_hide_archived.sql', '65_bins_self_heal.sql', '67_driver_staging_spot.sql',
   '68_job_timestamps.sql', '69_isolation_and_driver_identity.sql'];
-const T0 = '2026-11-02T14:00:00Z';                                  // 9:00 AM Atlanta
+// 9:00 AM Atlanta on the most recent Monday before today. Not a fixed date: the insights count decisions from
+// the last 30 days of the real clock, so a fixed date made this suite fail a month after it was written.
+const T0 = (() => {
+  const nyHour = (iso) => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date(iso)));
+  const d = new Date(); d.setUTCDate(d.getUTCDate() - (((d.getUTCDay() + 6) % 7) || 7));   // last Monday, 1 to 7 days ago
+  const day = d.toISOString().slice(0, 10);
+  return [`${day}T14:00:00Z`, `${day}T13:00:00Z`].find((iso) => nyHour(iso) === 9);       // EST or EDT
+})();
 const at = (min) => new Date(Date.parse(T0) + min * 60000).toISOString();
 
 async function setup({ m70 = true, before } = {}) {
