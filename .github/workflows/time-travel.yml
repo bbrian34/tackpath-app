@@ -1,10 +1,10 @@
-# Nightly: the whole test suite with the clock moved forward (35 days, then about 7 months).
+# Weekly: the whole test suite with the clock moved forward (35 days, then about 7 months).
 # Catches tests that only pass near the date they were written (a fixed date compared with a real "last 30 days"
 # window made every PR fail from 2026-12-02). A failure here means a test, or the code, depends on today's date.
 name: Time travel tests
 on:
   schedule:
-    - cron: '17 9 * * *'
+    - cron: '17 9 * * 0'            # Sundays: about 120 Actions minutes a month (the repository may become private)
   workflow_dispatch:
 permissions:
   contents: read
